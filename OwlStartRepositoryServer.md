@@ -21,4 +21,6 @@ The first command like is a JSON configuration file that tells how to connect to
         }
     }
 
-For 
+For more information on how to setup your own P2P server and configure HyperGraphDB peers, please see https://github.com/hypergraphdb/hypergraphdb/wiki/ConfigurationXMPP.
+
+The database directory does not have to be created in advance. If it is not present, it will be automatically created and initialized to store OWL ontologies. Once the server was started, other peers, including the ProtegeOWL plugin can connect to it to perform versioning operations such as clone, push etc.
