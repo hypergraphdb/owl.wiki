@@ -47,6 +47,14 @@ Here _user_ and _password_ are your credentials to the XMPP server (e.g. Openfir
 
 ### Import an Existing Ontology into Database
 
+You can import an ontology from any accessible document, given a proper document IRI by simply calling the `HGDBOntologyManager.importOntology` method:
+
+```
+String dblocation = "/var/db/owldb";
+HGDBOntologyManager manager = HGOntologyManagerFactory.getOntologyManager(dblocation);
+HGDBOntology ontology = manager.importOntology(IRI.create(new File("/home/my/bla.owl")));
+```
+
 ### Make an Ontology Versioned
 
 Given an ontology already stored in a database, you can make versioned by first instantiating a versioning repository and then adding it to version control:
