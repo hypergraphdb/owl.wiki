@@ -6,7 +6,11 @@ Here you will find documentation on the distributed versioning implementation of
 
 We do have one generalization of how things are usually done in the DVCS word in that we want to support what one might call _composite versioning_ where one create an aggregate of several versioned objects and tracks versions of the aggregate as a separate entity. More on that below.
 
+It must be noted that the functionality described herein is intended to be abstracted into a general versioning module for any type of data. Therefore, we intentionally separate general purpose versioning concepts and APIs from OWL specifics.
+
 ## Concepts
+
+A _versioned_ is an abstract entity that undergoes changes and therefore goes through multiple forms of itself throughout its lifetime. _Changes_ are performed in discrete steps and logically grouped as _revisions_. A revision explicitly and exactly represents a version (i.e. a particular state in time) of a versioned entity. 
 
 The ontology is set of axioms. Modifications to an ontology amount to adding and removing axioms from that set. Or adding/removing imports or prefixes or annotations, which are extra-logical things that are simple structured elements nevertheless. A list of such modifications is a **ChangeSet**. Note that even though we call it a set it's actually a list. That's because the order of changes matters. Given an ontology in some initial set, one can apply a `ChangeSet` to create a new **Revision**, which essentially represents a version of the versioned entity. The term revision is used in version management because a revision also represents the act of creating a version. So the word "revision" has this double meaning of sorts in this context.
 
