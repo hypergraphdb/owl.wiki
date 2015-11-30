@@ -22,12 +22,26 @@ Let's look in more detail at each one of those separately. And then we will see 
 
 The `VChange` interface has relatively rich semantics. It defines how a change is to be applied to or rolled back from a given versioned object. It provides methods to tell whether in fact something will get changed (e.g. introducing an already known fact into a knowledge base has no effect on the state of the knowledge base) and if a change can be safely applied multiple times. Moreover, there are methods that govern how a change relates to other changes. Given two changes, do they conflict with each other? Or can we combine two changes into a single one thus simplifying a sequence of consecutive changes. One can easily imagine how the framework makes use of all those methods. 
 
+A list of changes forms a **ChangeSet**. Note that even though we call it a set it's actually a list. That's because the order of changes matters. Given a versioned entity in some initial state, one can apply a `ChangeSet` to create a new **Revision**, which essentially represents a version of the versioned entity. 
+
 ### Revisions
+
+The term revision is used in version management because a revision also represents the act of creating a version. So the word "revision" has this double meaning of sorts in this context, both the action that leads to a new state and the new state itself.  
 
 ### Versioned Entites
 
-The ontology is set of axioms. Modifications to an ontology amount to adding and removing axioms from that set. Or adding/removing imports or prefixes or annotations, which are extra-logical things that are simple structured elements nevertheless. A list of such modifications is a **ChangeSet**. Note that even though we call it a set it's actually a list. That's because the order of changes matters. Given an ontology in some initial set, one can apply a `ChangeSet` to create a new **Revision**, which essentially represents a version of the versioned entity. The term revision is used in version management because a revision also represents the act of creating a version. So the word "revision" has this double meaning of sorts in this context.
+### The Revision Graph
 
 Revisions are connected to each in a parent-child relationship. They form a DAG (directed acyclic graph).
 
 Change sets also form a DAG, but because of composition they don't necessarily result in a revision. For example, when a creating a new revision of a project comprised of several modules, each module will have a change set committed, but it will be the project that will acquire a new revision, not the modules. Modules can be versioned independently.
+
+### So how does this all apply to OWL?
+
+In the OWL standard, the software artefact is the _ontology_ which is a collection of logical axioms, annotations, import declarations and prefix declarations. For the purposes of versioning, an ontology as uniquely identified by its _OntologyID_ is the versioned entity and modifications amount to adding and removing axioms, annotations or declarations. 
+
+### Labeling
+
+### Branching
+
+### Merging
