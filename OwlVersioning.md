@@ -54,7 +54,13 @@ Note also that labels do not automatically apply to a revision's descendants. No
 
 The subject of branching in distributed version control is a bit of a touchy with lots of heated debates about the "right way" to do it, especially between Mercurial and Git fans. Our notion of branching is rather aligned with <a href="https://www.mercurial-scm.org/wiki/NamedBranches" target="_blank">Mercurial's named branches</a>. We believe that is the better approach rather than branches being pointers, with local and remote pointers that need to be "tracking" each other like Git does. We fix the one annoying problem Mercurial has with its branching model: branches with multiple heads. We insist that a branch can only have a single head at any given location. When two users work in parallel on the same branch (same lineage) and when they want to synchronize their changes, they are forced to perform a merge. This enforcement is done at the layer implementing the conventional push/pull workflows.
 
-### Merging
+A branch is represented as a single atom in HyperGraphDB with some attributes. Take a look at the <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/Branch.html" target="_blank">Branch</a> class. Then each `Revision` atom that belongs to that branch explicitly links to it (recall that a `Revision` is a link that links to the versioned entity and optionally the branch it belongs to).
+
+Both branches and labels are belong to what constitutes versioning metadata. 
+
+### Versioning Metadata
+
+Versioning metadata is data associated with the revision graph that is managed externally to it. What makes it special is that change history needs to be preserved just like for the regular versioned object, but it is hidden from the user and there is no notion of revisions. The history is needed because each change is a transaction that potentially has to be propagated to other peers (users at remote computers). When a user sets the working copy of a versioned to a certain revision, this should not modify the metadata view at all. That is, branches and labels should remain the same regardless of where in the main revision graph one decides to work. And in that respect, branches and labels behave similarly: they do have history and conflicts, such as when two user create the a branch with the same name, need to be addressed, but they do not affect the main revision graph and history management there does not follow the same rules.
 
 ## So how does this all apply to OWL?
 
