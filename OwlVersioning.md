@@ -46,7 +46,13 @@ The revision graph is not represented by a special purpose class, it is simply t
 
 ### Labeling
 
+Associating user-friendly names with revision in various systems is done differently and often confusingly. The HyperGraphDB versioning framework allows for a many-to-many association between arbitrary labels and revisions. That is, you can use the same label on multiple revisions and you can also put several labels on the same revision. You can unlabel a revision and you can lookup revisions by their. It is as simple as that: general purpose tagging mechanism. No uniqueness is enforced by the framework itself. Labels are represented in HyperGraphDB by linking a label atom (a string) with a revision atom via a <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/LabelLink.html" target="_blank">LabelLink</a>.
+
+Note also that labels do not automatically apply to a revision's descendants. Nor do they apply to a revision lineage. They are not automatically "moved" to a newly created head revision like Mercurial does with tags or git with branches. 
+
 ### Branching
+
+The subject of branching in distributed version control is a bit of a touchy with lots of heated debates about the "right way" to do it, especially between Mercurial and Git fans. Our notion of branching is rather aligned with <a href="https://www.mercurial-scm.org/wiki/NamedBranches" target="_blank">Mercurial's named branches</a>. We believe that is the better approach rather than branches being pointers, with local and remote pointers that need to be "tracking" each other like Git does. We fix the one annoying problem Mercurial has with its branching model: branches with multiple heads. We insist that a branch can only have a single head at any given location. When two users work in parallel on the same branch (same lineage) and when they want to synchronize their changes, they are forced to perform a merge. This enforcement is done at the layer implementing the conventional push/pull workflows.
 
 ### Merging
 
