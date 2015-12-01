@@ -34,13 +34,15 @@ A list of changes forms a <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org
 
 ### Revisions
 
-The term revision is used in version management because a revision also represents the act of creating a version. So the word "revision" has this double meaning of sorts in this context, both the action that leads to a new state and the new state itself.  
+The term revision is used in version management because a revision also represents the act of creating a version. So the word "revision" has this double meaning of sorts in this context, both the action that leads to a new state and the new state itself. But in essence, a revision simply represents a specific version of a `Versioned` entity, a specific state at the artifact's changing history. 
+
+One creates a revision by committing a working list of changes or by merging two or more independent revisions together. A revision by itself as an object simply captures important metadata about who is creating it, when, a comment, associated branch in the revision (more on that below) and, last but not least, the actual `Versioned` entity it belongs to. But isn't the committed `ChangeSet` also part of the revision object? No, because in the case of merging there may be multiple changesets involved!
 
 ### The Revision Graph
 
-Revisions are connected to each in a parent-child relationship. They form a DAG (directed acyclic graph).
+Revisions are connected to each other in a parent-child relationship. They form a DAG (directed acyclic graph). When a revision is created by committing changes on top of an existing revision they are connected by a HyperGraphDB (hyper)link <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/ChangeLink.html" target="_blank">ChangeLink</a> which is a triple of the form [parent, changeset, child]. That is, a parent and a child revision are connected via a changeset. One can make multiple commits on top of a single starting revision, thus branching out in different version histories. That creates a tree-like structure. When multiple revisions are merged into a single resulting revision, the latter will have multiple parents, hence we end up with a graph like structure. But the graph of course will never have cycles. 
 
-Change sets also form a DAG, but because of composition they don't necessarily result in a revision. For example, when a creating a new revision of a project comprised of several modules, each module will have a change set committed, but it will be the project that will acquire a new revision, not the modules. Modules can be versioned independently.
+The revision graph is not represented by a special purpose class, it is simply the structure defined in HyperGraphDB by `Revision`s as nodes and `ChangeLink`s as hyperedges. One can perform traversals and various other graph operations directly through the HyperGraphDB API. There are some general purpose utility static methods in the <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/versioning.html" target="_blank">versioning</a> class as well as in the <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/VersionManager.html" target="_blank">VersionManager</a> class. More on the `VersionManager` elsewhere (link).
 
 ### Labeling
 
