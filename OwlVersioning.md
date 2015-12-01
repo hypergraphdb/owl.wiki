@@ -14,15 +14,15 @@ A _versioned_ is an abstract entity that undergoes changes and therefore goes th
 
 * <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/Versioned.html" target="_blank">Versioned</a>
 * <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/Revision.html" target="_blank">Revision</a>
-* <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/VChange.html" target="_blank">VChange</a>
+* <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/Change.html" target="_blank">Change</a>
 
 Let's look in more detail at each one of those separately. And then we will see how they are connected together to form the complete revision graph.
 
 ### Changes
 
-The `VChange` interface has relatively rich semantics. It defines how a change is to be applied to or rolled back from a given versioned object. It provides methods to tell whether in fact something will get changed (e.g. introducing an already known fact into a knowledge base has no effect on the state of the knowledge base) and if a change can be safely applied multiple times. Moreover, there are methods that govern how a change relates to other changes. Given two changes, do they conflict with each other? Or can we combine two changes into a single one thus simplifying a sequence of consecutive changes. One can easily imagine how the framework makes use of all those methods. 
+The `Change` interface has relatively rich semantics. It defines how a change is to be applied to or rolled back from a given versioned object. It provides methods to tell whether in fact something will get changed (e.g. introducing an already known fact into a knowledge base has no effect on the state of the knowledge base) and if a change can be safely applied multiple times. Moreover, there are methods that govern how a change relates to other changes. Given two changes, do they conflict with each other? Or can we combine two changes into a single one thus simplifying a sequence of consecutive changes. One can easily imagine how the framework makes use of all those methods. The interface has been designed so that changes can be enacted and then possibly undone and also so that when merging occurs, the result can be simplified by removing redundant changes and detecting conflicts. 
 
-A list of changes forms a **ChangeSet**. Note that even though we call it a set it's actually a list. That's because the order of changes matters. Given a versioned entity in some initial state, one can apply a `ChangeSet` to create a new **Revision**, which essentially represents a version of the versioned entity. 
+A list of changes forms a <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/ChangeSet.html" target="_blank">ChangeSet</a>. Note that even though we call it a set it's actually a list. That's because the order of changes matters. However, the term _changeset_ has been historically used in the industry. So changesets are conceptually lists of consecutive changes and they are naturally implemented as HyperGraphDB links. Given a versioned entity in some initial state, one can apply a `ChangeSet` to create a new `Revision`, which essentially represents a version of the versioned entity. While in general a changeset is a mutable object once it has been officially associated with a newly created revision, it is supposed to remain read-only and the versioning framework will never change it. Of course, given "low-level" access to the HyperGraphDB one can always hack around that invariant.
 
 ### Revisions
 
