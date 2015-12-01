@@ -22,7 +22,7 @@ Let's look in more detail at each one of those separately. And then we will see 
 
 A `Versioned` entity is a software artifact that undergoes changes through a series of revisions, with the history of what changes were made recorded and the ability for multiple people to simultaneously make changes, merge their work together, rollback to a previous state, maintain multiple branches in parallel etc.
 
-If you look at the <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/Versioned.html" target="_blank">Versioned</a> interface, you will notice that it is essentially exposes operations to examine the current state of the entity (working changes, current revision) as well as modify the state by creating a new revision or revisiting an older revision.
+If you look at the <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/Versioned.html" target="_blank">Versioned</a> interface, you will notice that it essentially exposes operations to examine the current state of the entity (working changes, current revision...) as well as modify the state by creating a new revision or revisiting an older revision.
 
 Commonly in systems like Git or Mercurial or SVN, this is a "project" containing multiple files in filesystem directories. For OWL, this could be a single ontology or even a project consisting of several interdependent (i.e. importing each other) ontologies.
 
