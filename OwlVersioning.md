@@ -12,9 +12,9 @@ It must be noted that the functionality described herein is intended to be abstr
 
 A _versioned_ is an abstract entity that undergoes changes and therefore goes through multiple forms of itself throughout its lifetime. _Changes_ are performed in discrete steps and logically grouped as _revisions_. A revision explicitly and exactly represents a version (i.e. a particular state in time) of a versioned entity. So we have those 3 pillars for a versioning systems: the versioned entity, its revisions and the changes that lead from one revision to the next. You can peek at the API for them here:
 
-* <a href="http://hypergraphdb.org" target="_blank">Versioned</a>
-* <a href="http://hypergraphdb.org" target="_blank">Revision</a>
-* <a href="http://hypergraphdb.org" target="_blank">VChange</a>
+* <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/Versioned.html" target="_blank">Versioned</a>
+* <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/Revision.html" target="_blank">Revision</a>
+* <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/VChange.html" target="_blank">VChange</a>
 
 Let's look in more detail at each one of those separately. And then we will see how they are connected together to form the complete revision graph.
 
