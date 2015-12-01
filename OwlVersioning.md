@@ -18,6 +18,14 @@ A _versioned_ is an abstract entity that undergoes changes and therefore goes th
 
 Let's look in more detail at each one of those separately. And then we will see how they are connected together to form the complete revision graph.
 
+### Versioned Entites
+
+A `Versioned` entity is a software artifact that undergoes changes through a series of revisions, with the history of what changes were made recorded and the ability for multiple people to simultaneously make changes, merge their work together, rollback to a previous state, maintain multiple branches in parallel etc.
+
+If you look at the <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org/hypergraphdb/app/owl/versioning/Versioned.html" target="_blank">Versioned</a> interface, you will notice that it is essentially exposes operations to examine the current state of the entity (working changes, current revision) as well as modify the state by creating a new revision or revisiting an older revision.
+
+Commonly in systems like Git or Mercurial or SVN, this is a "project" containing multiple files in filesystem directories. For OWL, this could be a single ontology or even a project consisting of several interdependent (i.e. importing each other) ontologies.
+
 ### Changes
 
 The `Change` interface has relatively rich semantics. It defines how a change is to be applied to or rolled back from a given versioned object. It provides methods to tell whether in fact something will get changed (e.g. introducing an already known fact into a knowledge base has no effect on the state of the knowledge base) and if a change can be safely applied multiple times. Moreover, there are methods that govern how a change relates to other changes. Given two changes, do they conflict with each other? Or can we combine two changes into a single one thus simplifying a sequence of consecutive changes. One can easily imagine how the framework makes use of all those methods. The interface has been designed so that changes can be enacted and then possibly undone and also so that when merging occurs, the result can be simplified by removing redundant changes and detecting conflicts. 
@@ -28,20 +36,18 @@ A list of changes forms a <a href="http://hypergraphdb.org/docs/apps/1.4/owl/org
 
 The term revision is used in version management because a revision also represents the act of creating a version. So the word "revision" has this double meaning of sorts in this context, both the action that leads to a new state and the new state itself.  
 
-### Versioned Entites
-
 ### The Revision Graph
 
 Revisions are connected to each in a parent-child relationship. They form a DAG (directed acyclic graph).
 
 Change sets also form a DAG, but because of composition they don't necessarily result in a revision. For example, when a creating a new revision of a project comprised of several modules, each module will have a change set committed, but it will be the project that will acquire a new revision, not the modules. Modules can be versioned independently.
 
-### So how does this all apply to OWL?
-
-In the OWL standard, the software artefact is the _ontology_ which is a collection of logical axioms, annotations, import declarations and prefix declarations. For the purposes of versioning, an ontology as uniquely identified by its _OntologyID_ is the versioned entity and modifications amount to adding and removing axioms, annotations or declarations. 
-
 ### Labeling
 
 ### Branching
 
 ### Merging
+
+## So how does this all apply to OWL?
+
+In the OWL standard, the software artefact is the _ontology_ which is a collection of logical axioms, annotations, import declarations and prefix declarations. For the purposes of versioning, an ontology as uniquely identified by its _OntologyID_ is the versioned entity and modifications amount to adding and removing axioms, annotations or declarations. 
