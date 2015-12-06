@@ -1,12 +1,12 @@
-# The OWL Versioning API
+# Knowledge Versioning with HyperGraphDB
 
 ## Introduction
 
-Here you will find documentation on the distributed versioning implementation of OWL ontologies. This should familiar to any programmer with experience with a DVCS (http://en.wikipedia.org/wiki/Distributed_revision_control).
+Here you will find documentation on the distributed versioning implementation of OWL ontologies. This should be familiar to any programmer with experience with a DVCS (http://en.wikipedia.org/wiki/Distributed_revision_control).
 
 We do have one generalization of how things are usually done in the DVCS word in that we want to support what one might call _composite versioning_ where one creates an aggregate of several versioned objects and tracks versions of the aggregate as a separate entity. More on that below.
 
-It must be noted that the functionality described herein is intended to be abstracted into a general versioning module for any type of data. Therefore, we intentionally separate general purpose versioning concepts and APIs from OWL specifics.
+It must be noted that the functionality described herein is intended to be abstracted into a general versioning module for any type of knowledge base, or in fact for any type of data whatsoever. Therefore, we intentionally separate general purpose versioning concepts and APIs from OWL specifics.
 
 ## Concepts
 
@@ -64,4 +64,5 @@ Versioning metadata is data associated with the revision graph that is managed e
 
 ## Where do we OWL from there?
 
-In the OWL standard, the software artefact is the _ontology_ which is a collection of logical axioms, annotations, import declarations and prefix declarations. For the purposes of versioning, an ontology as uniquely identified by its _OntologyID_ is the versioned entity and modifications amount to adding and removing axioms, annotations or declarations. 
+In the OWL standard, the software artifact is the _ontology_ which is a collection of logical axioms, annotations, import declarations and prefix declarations. For the purposes of versioning, an ontology as uniquely identified by its _OntologyID_ is the versioned entity and modifications amount to adding and removing axioms, annotations or declarations. 
+
