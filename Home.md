@@ -1,1 +1,29 @@
-Welcome to the owl wiki!
+# OWL in HyperGraphDB
+
+The Ontology Web Language (OWL) 2.0 is a semantic web standard based on Description Logics (DL). More information on the [W3C OWL 2.0 home page](http://www.w3.org/TR/owl2-overview/) as well as at the [OWL 2 Wikipedia topic](http://en.wikipedia.org/wiki/Web_Ontology_Language).
+
+The HGDBOWL module offers a **complete, persistent, fully transactional** implementation of the de facto standard OWLAPI for working with OWL ontologies. Each ontology is naturally represented as a sub-graph within a HyperGraphDB instance, thanks to the native nested graph support. Therefore:
+
+* Thus, arbitrarily large ontologies that don't necessarily fit in memory can be stored.
+
+* You can program against the standard OWLAPI, including using any reasoner of your choice and remain insulated from HyperGraphDB dependencies. 
+
+* You can also make use of HyperGraphDB querying and graph traversal capabilities to retrieve ontological information.
+
+* Multiple ontologies can be independently stored in the same database.
+
+* You can freely mix ontologies persisted in a database with file-based ontology (one importing the other).
+
+* Of course, you can also open multiple database repository simultaneously, each which its own set of ontologies. This gives you a very fine-grained control of managing your ontology data at a fairly large scale. 
+
+** Where to go next? **
+
+## Versioning
+
+TDB
+
+** Where to go next? **
+
+## Protege Integration
+
+** Where to go next? **
