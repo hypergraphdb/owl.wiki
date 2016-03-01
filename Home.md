@@ -20,6 +20,7 @@ The HGDBOWL module offers a **complete, persistent, fully transactional** implem
 
 * [[Setting Up HGDB-OWL Development]]
 * [[First Steps with the HGDB-OWL API]]
+* [[Under the Hood - Some HGDB-OWL Implementation Notes]]
 * [[Accessing the OWL Representation in HyperGraphDB]]
 * <a target="_blank" href="http://www.hypergraphdb.org/docs/apps/owl/index.html">HGDB-OWL Module Javadocs</a>
 
@@ -35,6 +36,10 @@ The HGDB-OWL module offers such a system with the following features:
 * Truly distributed P2P development (no centralized repository necessary).
 
 **Where to go next?**
+
+* [[Versioning Concepts]]
+* [[Maintaining Change History of an Ontology]]
+* [[Communicating with Remote Peers]]
 
 ## Protege Integration
 
