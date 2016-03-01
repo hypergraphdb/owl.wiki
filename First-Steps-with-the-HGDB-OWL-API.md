@@ -25,11 +25,14 @@ If you have an OWL ontology document in one of the standard serialization format
 ```
 String dblocation = "/var/db/owldb";
 HGDBOntologyManager manager = HGOntologyManagerFactory.getOntologyManager(dblocation);
-HGDBOntology ontology = manager.importOntology(IRI.create(new File("/home/my/bla.owl")));
+HGDBOntology importedOntology = manager.importOntology(IRI.create(new File("/home/my/bla.owl")));
 ```
 
 Depending on how big the ontology is, the import process may take a long time. Exporting is just as simple. Given an ontology loaded by the manager, you can export it using the already available OWLAPI `OWLOntologyManager.saveOntology` method:
 
 ```
-manager.saveOntology();
+manager.saveOntology(importedOntology, 
+                     new OWLFunctionalSyntaxOntologyFormat(), 
+		     IRI.create(new File("/home/me/bla.owl")));
+
 ```
