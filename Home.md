@@ -40,7 +40,17 @@ The HGDB-OWL module offers such a system with the following features:
 * [[Versioning Concepts]]
 * [[Maintaining Change History of an Ontology]]
 * [[Communicating with Remote Peers]]
+* [[Branching and Merging]]
+* [[Revision Labels]]
+* [[Setting Up an Ontology Repository]]
 
 ## Protege Integration
 
-** Where to go next? **
+The HyperGraphDB backed OWL implementation is also the foundation of a <a target="_blank" href="http://protege.stanford.edu/">Protege</a> plugin which exposes all that functionality in a natural way from the Protege UI. The Protege plugin makes it seamless to store very large ontologies in a graph database with the full support of distributed version control needed for large-scale ontology development by teams of any size. 
+
+The plugin's official page is at <a target="_blank" href="http://hypergraphdb.org/?project=protegeowl&page=Home"></a> and the Github repository is at https://github.com/hypergraphdb/protegeowl
+
+**Where to go next?**
+
+* <a href="">Install the Protege plugin</a>
+* <a href="">The HGDB Protege User Guide</a>
