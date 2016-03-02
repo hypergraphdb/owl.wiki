@@ -52,5 +52,5 @@ The plugin's official page is at <a target="_blank" href="http://hypergraphdb.or
 
 **Where to go next?**
 
-* <a href="">Install the Protege plugin</a>
-* <a href="">The HGDB Protege User Guide</a>
+* <a target="_blank" href="http://hypergraphdb.org/?project=protegeowl&page=InstallingProtegeHGDB">Install the Protege plugin</a>
+* <a target="_blank" href="http://hypergraphdb.org/?project=protegeowl&page=ProtegeHGDBUserGuide">The HGDB Protege User Guide</a>
