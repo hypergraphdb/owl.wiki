@@ -37,12 +37,12 @@ The HGDB-OWL module offers such a system with the following features:
 
 **Where to go next?**
 
-* [[Versioning Concepts]]
-* [[Maintaining Change History of an Ontology]]
-* [[Communicating with Remote Peers]]
-* [[Branching and Merging]]
-* [[Revision Labels]]
-* [[Setting Up an Ontology Repository]]
+* [Versioning Concepts](VersioningConcepts)
+* [Maintaining Change History of an Ontology](MaintainingChangeHistoryofanOntology)
+* [Communicating with Remote Peers](CommunicatingwithRemotePeers)
+* [Branching and Merging](BranchingandMerging)
+* [Revision Labels](RevisionLabels)
+* [Setting Up an Ontology Repository](SettingUpanOntologyRepository)
 
 ## Protege Integration
 
