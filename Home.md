@@ -18,7 +18,7 @@ The HGDBOWL module offers a **complete, persistent, fully transactional** implem
 
 **Where to go next?**
 
-* [Setting Up HGDB-OWL Development](Setting Up HGDB-OWL Development)
+* [Setting Up HGDB-OWL Development](SettingUpHGDBOWLDevelopment)
 * [[First Steps with the HGDB-OWL API]]
 * [[Under the Hood - Some HGDB-OWL Implementation Notes]]
 * [[Accessing the OWL Representation in HyperGraphDB]]
