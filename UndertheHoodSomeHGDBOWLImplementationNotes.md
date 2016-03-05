@@ -33,4 +33,10 @@ One consequence of this is the HyperGraphDB version of an `OWLDataFactory` is bo
 
 ## The HGDB Module, Indexing etc.
 
- 
+As with all HyperGraphDB modules, the HGDB-OWL module implements the <a target="_blank" href="http://hypergraphdb.org/docs/apps/management/org/hypergraphdb/app/management/HGApplication.html">HGApplication</a> interface so it can be installed and later removed from a given larger database instance. One of the advantages of HyperGraphDB is the customizeable type system and the peaceful coexistence of multiple models inside a single database. So it is with the OWL implementation - it comes with some type definitions and some indices that need to be added to a database instance before use. This is done by the <a target="_blank" href="http://www.hypergraphdb.org/docs/apps/owl/org/hypergraphdb/app/owl/HGDBApplication.html">HGDBApplication</a> class. You do not need to actually install the module yourself. It is done automatically by the `HGOntologyManagerFactory` implementation the first time you try to use a HyperGraphDB instance with OWL. But of course, you can explicitly pre-install the module yourself. And more importantly, you may want to remove it, which will delete all OWL data and indices, and this has to be done explicitly by the `HGDBApplication` class.
+
+What the installation does (and the uninstall un-does) is roughly the following:
+
+* Register various OWL specific type implementation, including for the versioning portion, regardless of whether you use versioning or not.
+* Register some indices to quickly find OWL subclasses by their superclasses and vice-versa, for quick IRI lookup and for lookup of OWL axioms by their hash codes, which are actually quite laboriously constructed and a give a pretty unique pointer to the actual axiom. 
+* Create some basic OWL objects, such as the top level class, top level data and object properties, predefined OWL types etc.
