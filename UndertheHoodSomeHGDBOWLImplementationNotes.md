@@ -8,9 +8,28 @@ In the OWLAPI, the `OWLOntologyManagerFactory` interface is the main entry point
 
 This strict correspondence is maintained by associating a singleton <a target="_blank" href="http://www.hypergraphdb.org/docs/apps/owl/org/hypergraphdb/app/owl/HGDBOntologyManager.html">HGDBOntologyManager</a> per open HyperGraphDB instance. The association is implemented in some static data structures. The <a target="_blank" href="http://www.hypergraphdb.org/docs/apps/owl/org/hypergraphdb/app/owl/HGOntologyManagerFactory.html">HGOntologyManagerFactory</a> implementation will take care of lazily creating a new manager for a given graph location and henceforth returning that same instance.
 
+## Which Database Location?
+
+When requesting an `OWLOntologyManager` from the `OWLOntologyManagerFactory`, there is no parameter in the OWLAPI to specify a graph location. So which database is the HGDB module implementation using? It uses a graph location specified by a system property. Code speaks a thousand words:
+
+```
+public static String graphLocation()
+{
+    String location = System.getProperty("hgdbowl.defaultdb");
+    if (location == null)
+        return System.getProperty("java.io.tmpdir") + File.separator + "hgdbowl.defaultdb";
+    else
+        return location;
+}
+```
+
+The HGDB factory has extra methods that allow you to explicitly specify the location of the graph database, and you should use those in general because it will make your code clearer. 
+
 ## OWL Data Factories
 
 In the OWLAPI, there is this big `OWLDataFactory` interface that you are supposed to use to create all OWL entities and axioms. The data factory is provided by the `OWLOntologyManagerFactory` mentioned above: it is common to all `OWLOntologyManager`s as per OWLAPI's design. This is because the intent is for `OWLDataFactory` to supply concrete implementations of OWL entities and axioms. But for the HyperGraphDB backed implementation, the factory also automatically persists newly created objects in the database so they acquire a `HGHandle` immediately. This has several practical advantages in that there's no need to maintain bookkeeping between what is already persisted in the database and what is still just in RAM: if you have an OWL entity created by HGDB module, you know it has a `HGHandle` and it's already in the database. This is consistent with HyperGraphDB's philosophy of an embedded database that transparently extends RAM. 
+
+One consequence of this is the HyperGraphDB version of an `OWLDataFactory` is bound to a graph instance. Therefore what you'd get by calling the standard OWLAPI `OWLOntologyManagerFactory.getFactory()` method is really the factory attached to the default graph location (see above). If you want the factory attached to a given database, you should use the <a target="_blank" href="http://www.hypergraphdb.org/docs/apps/owl/org/hypergraphdb/app/owl/HGDBOntologyManager.html#getDataFactory--">HGDBOntologyManager.getDataFactory()</a> method instead.
 
 ## The HGDB Module, Indexing etc.
 
