@@ -2,8 +2,16 @@
 
 This section assumes you are somewhat familiar with the OWLAPI and explains how that API is implemented in HyperGraphDB. For many use cases you don't care about implementation details. But it can be helpful to have some idea what's happening under the hood in order to make sense of some errors or behaviors. Moreover, there are some extra APIs that you may find useful. 
 
-## OWL Managers, Factories and HyperGraphDB Instances
+## OWL Managers and HyperGraphDB Instances
 
 In the OWLAPI, the `OWLOntologyManagerFactory` interface is the main entry point from which you create an `OWLOntologyManager` which is the a container of ontologies. You can have multiple ontology managers per process and load different versions of the "same" (i.e. having the same IRI) ontology in each one of them. In the HGDB-OWL module, there is a 1-1 correspondence between an `OWLOntologyManager` and a HyperGraphDB instance.
 
-This strict correspondence is maintained by associating a singleton `HGDBOntologyManager` per open HyperGraphDB instance. The association is implemented in the <a target="_blank" href="http://www.hypergraphdb.org/docs/apps/owl/org/hypergraphdb/app/owl/util/ImplUtils.html"> class. You can 
+This strict correspondence is maintained by associating a singleton <a target="_blank" href="http://www.hypergraphdb.org/docs/apps/owl/org/hypergraphdb/app/owl/HGDBOntologyManager.html">HGDBOntologyManager</a> per open HyperGraphDB instance. The association is implemented in some static data structures. The <a target="_blank" href="http://www.hypergraphdb.org/docs/apps/owl/org/hypergraphdb/app/owl/HGOntologyManagerFactory.html">HGOntologyManagerFactory</a> implementation will take care of lazily creating a new manager for a given graph location and henceforth returning that same instance.
+
+## OWL Data Factories
+
+In the OWLAPI, there is this big `OWLDataFactory` interface that you are supposed to use to create all OWL entities and axioms. The data factory is provided by the `OWLOntologyManagerFactory` mentioned above: it is common to all `OWLOntologyManager`s as per OWLAPI's design. This is because the intent is for `OWLDataFactory` to supply concrete implementations of OWL entities and axioms. But for the HyperGraphDB backed implementation, the factory also automatically persists newly created objects in the database so they acquire a `HGHandle` immediately. This has several practical advantages in that there's no need to maintain bookkeeping between what is already persisted in the database and what is still just in RAM: if you have an OWL entity created by HGDB module, you know it has a `HGHandle` and it's already in the database. This is consistent with HyperGraphDB's philosophy of an embedded database that transparently extends RAM. 
+
+## The HGDB Module, Indexing etc.
+
+ 
