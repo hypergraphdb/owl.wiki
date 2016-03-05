@@ -4,7 +4,7 @@ Here is how OWL is actually represented in HyperGraphDB and how you could use th
 
 ## OWL Elements In HyperGraphDB
 
-An OWL ontology is made of entities (classes, individuals, properties), axioms about them as well as more complex logical expressions that can be used within axioms. The HyperGraphDB implementation follows the OWLAPI interface and consists of an object model that covers all the different types of entities from the OWL standard specification. 
+An OWL ontology is made of entities (classes, individuals, properties), axioms about them as well as more complex logical expressions that can be used within axioms. Oh, and <a target="_blank" href="https://www.w3.org/Submission/SWRL/">SWRL rules</a> of course! The HyperGraphDB implementation follows the OWLAPI interface and consists of an object model that covers all the different types of entities from the OWL standard specification. 
 
 **Entities** 
 
