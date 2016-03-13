@@ -1,5 +1,7 @@
 # Setting Up an Ontology Repository
 
+## The Basics
+
 If you want to run a database server with versioned ontologies so different team members have common place to go to (and you normally should!), there's a main program in the codebase that does it:
 
 `org.hypergraphdb.app.owl.versioning.distributed.VDHGDBOntologyServer`
@@ -40,3 +42,28 @@ java -cp <classpath> org.hypergraphdb.app.owl.versioning.distributed.VDHGDBOntol
 ```
 
 The command line db option will overwrite the `localDB` property from the config file, and that property can be omitted if you are using the command line `db` argument. 
+
+## Setting Up a Linux Daemon
+
+Servers are supposed to run as OS services. There are various ways to turn a Java program into a service for your specific OS, and you can Google and easily find about them. For Linux, there is a startup script provided in the `hgdbowl` module. To run that script, first you need an uber jar for the OWL module. To create such a jar yourself, run the following maven command on the HGDBOWL project:
+
+```
+mvn assembly:assembly -DdescriptorId=jar-with-dependencies
+```
+
+and you will get an uber jar `target/hgdbowl-${version}-jar-with-dependencies.jar`.
+
+Starting from 1.4-SNAPSHOT, you can also find pre-build uber jars under <a target="_blank" href="http://hypergraphdb.org/files/">http://hypergraphdb.org/files/</a>.
+
+So get yourself an uber jar with HGDBOWL and all its dependencies. Then under the `src/scripts` folder, you will find:
+
+* hgdbowld - a Linux service script that you should copy to /etc/init.d                    
+* hgdbowlserver.p2p.template -  a template for your configuration file that you should put in a place access to the script (e.g. directly under /etc)
+
+You should edit the `hgdbowld` script to set a few paths. At the top of the file they are a few self-explanatory shell variables to set values to, like for the uber jar location, config file location etc. Go over them and then start the daemon with:
+
+```
+sudo service hgdbowld start
+```
+
+Check the log at /var/log/hgdbowl.log (or whatever you changed it to in the service script) if all is all right.
