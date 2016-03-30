@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Here you will find documentation on the distributed versioning implementation of OWL ontologies. This should familiar to any programmer with experience with a DVCS (http://en.wikipedia.org/wiki/Distributed_revision_control).
+Versioning of an ontology is in general used in a collaborative setting. However, the HGDB-OWL module allows you to keep track of changes without necessarily publishing your ontology or collaborating with others. In case you are collaborating or you simply want to have your changes backed up at a server somewhere in the cloud, the HGDB-OWL module provides the standard set of features expected from a modern DVCS (<a href="http://en.wikipedia.org/wiki/Distributed_revision_control" target="_blank">Distributed Version Control System</a>).
 
 We do have one generalization of how things are usually done in the DVCS word in that we want to support what one might call _composite versioning_ where one create an aggregate of several versioned objects and tracks versions of the aggregate as a separate entity. More on that below.
 
